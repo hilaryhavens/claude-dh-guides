@@ -3,6 +3,7 @@
 Usage:  python build_all.py
 """
 import html
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -76,5 +77,75 @@ def build_guides() -> None:
         page.write_text(inject_back_link(page.read_text(encoding="utf-8")), encoding="utf-8")
 
 
+CARD_CSS = """
+.intro{font-size:1.05rem}
+.group-lede{color:var(--muted);margin-top:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin:1rem 0 0}
+.card{background:var(--panel);border:1px solid var(--rule);border-top:4px solid var(--accent);border-radius:8px;padding:14px 16px}
+.card h3{margin:0 0 .5rem;font-size:1.12rem;line-height:1.3}
+.card p{margin:.35rem 0;font-size:.95rem}
+.card .label{font-weight:bold}
+.badge{display:inline-block;font:bold .78rem/1 Georgia,serif;letter-spacing:.03em;text-transform:uppercase;color:var(--bg);background:var(--accent);padding:4px 7px;border-radius:4px;margin-bottom:.5rem}
+footer{margin-top:3rem;color:var(--muted);font-size:.92rem;border-top:1px solid var(--rule);padding-top:1rem}
+"""
+
+
+def guide_css() -> str:
+    """The guides' own stylesheet, so the landing page matches them."""
+    src = (ROOT / "setup-github" / "src" / "build.py").read_text(encoding="utf-8")
+    return re.search(r'CSS = """(.*?)"""', src, re.S).group(1).replace("\\\\", "\\")
+
+
+def card(g: dict) -> str:
+    e = html.escape
+    badge = '<span class="badge">Start here</span>\n' if g.get("start_here") else ""
+    return (f'<article class="card">\n{badge}<h3><a href="{g["slug"]}/">{e(g["title"])}</a></h3>\n'
+            f'<p><span class="label">For:</span> {e(g["audience"])}</p>\n'
+            f'<p><span class="label">Covers:</span> {e(g["covers"])}</p>\n'
+            f'<p><span class="label">Read first:</span> {e(g["prereq"])}</p>\n</article>')
+
+
+def ai_use_log_card() -> str:
+    a, e = AI_USE_LOG, html.escape
+    return (f'<article class="card">\n<h3><a href="{a["repo"]}">{e(a["title"])}</a></h3>\n'
+            f'<p><span class="label">For:</span> {e(a["audience"])}</p>\n'
+            f'<p><span class="label">Covers:</span> {e(a["covers"])}</p>\n'
+            f'<p><span class="label">Install in Claude Code:</span> <code>{e(a["install"])}</code>, then '
+            f'<code>/plugin install ai-use-log@ai-use-log</code></p>\n'
+            f'<p><a href="{a["viewer"]}">Open the log viewer</a></p>\n</article>')
+
+
+def build_landing() -> None:
+    sections = []
+    for name, lede in GROUPS:
+        cards = [card(g) for g in GUIDES if g["group"] == name]
+        if name == "Use and document":
+            cards.append(ai_use_log_card())
+        sections.append(f'<section aria-labelledby="g-{name[:3].lower()}">\n'
+                        f'<h2 id="g-{name[:3].lower()}">{name}</h2>\n<p class="group-lede">{lede}</p>\n'
+                        f'<div class="cards">\n' + "\n".join(cards) + "\n</div>\n</section>")
+    body = (ROOT / "src" / "landing.html").read_text(encoding="utf-8").replace("{{SECTIONS}}", "\n".join(sections))
+    page = f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude for Digital Humanities: Guides</title>
+<meta name="description" content="Free guides for setting up Claude tools with GitHub, adding plugins and skills, and documenting AI use in digital humanities courses.">
+<style>{guide_css()}{CARD_CSS}</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<main id="content">
+{body}
+</main>
+</body>
+</html>
+"""
+    (ROOT / "index.html").write_text(page, encoding="utf-8")
+    print("built landing index.html")
+
+
 if __name__ == "__main__":
     build_guides()
+    build_landing()
