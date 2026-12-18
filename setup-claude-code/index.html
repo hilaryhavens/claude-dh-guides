@@ -16,8 +16,8 @@ h2{font-size:1.45rem;margin:2.6rem 0 .6rem;padding-top:.4rem;border-top:3px soli
 .byline{color:var(--muted);margin-top:0}
 a{color:var(--accent)}
 code{font:0.88em/1.4 Consolas,Menlo,monospace;background:var(--code-bg);padding:.1em .3em;border-radius:4px}
-pre{background:var(--code-bg);padding:12px 14px;border-radius:6px;overflow-x:auto;border-left:4px solid var(--accent)}
-pre code{background:none;padding:0;font-size:.9rem}
+pre{background:var(--code-bg);padding:12px 14px;border-radius:6px;white-space:pre-wrap;border-left:4px solid var(--accent)}
+pre code{background:none;padding:0;font-size:.9rem;overflow-wrap:anywhere}
 .table-wrap{overflow-x:auto;margin:1rem 0}
 table{border-collapse:collapse;width:100%;font-size:.95rem}
 caption{text-align:left;font-weight:bold;padding-bottom:.4rem}
@@ -32,6 +32,7 @@ blockquote{margin:.8rem 0;padding:10px 14px;background:var(--panel);border:1px s
 ul.checklist{list-style:none;padding-left:0}
 ul.checklist li::before{content:"\2610  ";font-size:1.1em}
 li{margin:.3rem 0}
+.table-wrap:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .back{margin:0 0 1.4rem;font-size:.95rem}
 </style>
 </head>
@@ -48,7 +49,7 @@ li{margin:.3rem 0}
 <p>Everyone needs a paid Claude account, which you can purchase at <a href="https://claude.ai/">claude.ai</a>. I recommend purchasing the Pro account, which costs $20 a month. The free claude.ai plan does not include Claude Code. I also have three free 1-week passes that I can share. If you are unwilling / unable to purchase a one-month Claude subscription, please email me (<a href="mailto:hhavens1@utk.edu">hhavens1@utk.edu</a>), and I will share my referral link with you. <strong>You will have to cancel within 1 week if you do not want to be charged the monthly rate.</strong> If you are unable to install Claude on your computer, you can also use <a href="https://aihub.tennessee.edu">UT's AI Hub</a> for this section of the class, but you will have to do much more work to achieve similar results because it will not be able to build projects in GitHub.</p>
 <p>For this process, you will also need a free GitHub account (<a href="https://github.com/signup">github.com/signup</a>), about 4 GB of RAM, and a supported system: macOS 13+, Windows 10 (1809) or later, or Ubuntu 20.04+ / Debian 10+.</p>
 <p>Everything below happens in a terminal. How to open one:</p>
-<div class="table-wrap"><table>
+<div class="table-wrap" role="region" tabindex="0" aria-label="How to open a terminal on each system"><table>
 <caption>How to open a terminal on each system</caption>
 <tr><th scope="col">System</th><th scope="col">How to open a terminal</th></tr>
 <tr><td>macOS</td><td>Press Cmd+Space, type <strong>Terminal</strong>, press Return</td></tr>
@@ -147,7 +148,7 @@ eval "$(/opt/homebrew/bin/brew shellenv)"</code></pre>
 <h2>Sandbox your work with Claude</h2>
 <p>In order to "sandbox" your work with Claude, or isolate it so that it doesn't interfere with the rest of your files, you should always start Claude Code from one course folder, and adjust a settings file to stop Claude from reading or changing files outside it. On Mac, Linux, and WSL2, the sandbox also enforces this at the operating-system level for every command Claude runs.</p>
 <p>There are two layers, and they cover different things:</p>
-<div class="table-wrap"><table>
+<div class="table-wrap" role="region" tabindex="0" aria-label="The two layers of protection, and which systems support each"><table>
 <caption>The two layers of protection, and which systems support each</caption>
 <tr><th scope="col">Layer</th><th scope="col">What it restricts</th><th scope="col">macOS</th><th scope="col">Linux / Chromebook / WSL2</th><th scope="col">Windows (PowerShell)</th></tr>
 <tr><td>Folder lock (settings file)</td><td>Claude's own read, edit, and write tools</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
@@ -192,7 +193,7 @@ notepad $HOME\.claude\settings.json</code></pre></li>
 <li><p>Try to break it. Ask Claude: "List the files in my Documents folder." It should refuse, because Documents is outside the course folder.</p></li>
 </ol>
 <p>What each setting does:</p>
-<div class="table-wrap"><table>
+<div class="table-wrap" role="region" tabindex="0" aria-label="What each setting in settings.json does"><table>
 <caption>What each setting in settings.json does</caption>
 <tr><th scope="col">Setting</th><th scope="col">Effect</th></tr>
 <tr><td><code>sandbox.enabled</code></td><td>Runs Claude's terminal commands inside the operating system's sandbox: they can write only in the course folder and a temp folder</td></tr>
@@ -213,7 +214,7 @@ notepad $HOME\.claude\settings.json</code></pre></li>
 
 <h2>Install Git and the GitHub CLI</h2>
 <p>Claude Code talks to GitHub through two tools: <code>git</code> (version control) and <code>gh</code> (the GitHub command-line tool, which handles sign-in, repos, and pull requests).</p>
-<div class="table-wrap"><table>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Commands to install Git and the GitHub CLI"><table>
 <caption>Commands to install Git and the GitHub CLI</caption>
 <tr><th scope="col">System</th><th scope="col">Install command</th></tr>
 <tr><td>macOS</td><td><code>xcode-select --install</code> (gives Git), then, once Homebrew is installed (see the Mac section above), <code>brew install gh</code></td></tr>
@@ -284,7 +285,7 @@ claude</code></pre></li>
 <li><p>Type <code>/exit</code> to leave Claude when you are done.</p></li>
 </ol>
 <p>You do not need to type any of the commands below; Claude proposes them. Knowing what they mean helps you decide whether to approve them:</p>
-<div class="table-wrap"><table>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Commands Claude will propose, and what each one does"><table>
 <caption>Commands Claude will propose, and what each one does</caption>
 <tr><th scope="col">You will see</th><th scope="col">What it does</th></tr>
 <tr><td><code>git init</code></td><td>Starts tracking changes in this folder</td></tr>
@@ -310,7 +311,7 @@ claude</code></pre></li>
 </ul>
 
 <h2>Troubleshooting</h2>
-<div class="table-wrap"><table>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Common problems, their likely causes, and fixes"><table>
 <caption>Common problems, their likely causes, and fixes</caption>
 <tr><th scope="col">Symptom</th><th scope="col">Likely cause</th><th scope="col">Fix</th></tr>
 <tr><td><code>claude: command not found</code> right after install</td><td>Terminal opened before install finished</td><td>Close and reopen the terminal. On a Mac, if it persists, follow "If Terminal can't find claude" in the Mac install section</td></tr>

@@ -40,7 +40,10 @@ ul.checklist li::before{content:"\\2610  ";font-size:1.1em}
 li{margin:.3rem 0}
 """
 
-site_body = body.replace("<table>", '<div class="table-wrap" role="region" tabindex="0" aria-label="Scrollable table"><table>').replace("</table>", "</table></div>")
+# Label each scrollable table by its caption, so the regions have distinct names.
+site_body = re.sub(r"<table>\s*<caption>(.*?)</caption>",
+                   lambda m: f'<div class="table-wrap" role="region" tabindex="0" aria-label="{re.sub("<[^>]+>", "", m.group(1))}"><table>\n<caption>{m.group(1)}</caption>',
+                   body, flags=re.S).replace("</table>", "</table></div>")
 site = f"""<!doctype html>
 <html lang="en">
 <head>

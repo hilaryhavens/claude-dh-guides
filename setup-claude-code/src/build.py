@@ -21,8 +21,8 @@ h2{font-size:1.45rem;margin:2.6rem 0 .6rem;padding-top:.4rem;border-top:3px soli
 .byline{color:var(--muted);margin-top:0}
 a{color:var(--accent)}
 code{font:0.88em/1.4 Consolas,Menlo,monospace;background:var(--code-bg);padding:.1em .3em;border-radius:4px}
-pre{background:var(--code-bg);padding:12px 14px;border-radius:6px;overflow-x:auto;border-left:4px solid var(--accent)}
-pre code{background:none;padding:0;font-size:.9rem}
+pre{background:var(--code-bg);padding:12px 14px;border-radius:6px;white-space:pre-wrap;border-left:4px solid var(--accent)}
+pre code{background:none;padding:0;font-size:.9rem;overflow-wrap:anywhere}
 .table-wrap{overflow-x:auto;margin:1rem 0}
 table{border-collapse:collapse;width:100%;font-size:.95rem}
 caption{text-align:left;font-weight:bold;padding-bottom:.4rem}
@@ -39,7 +39,11 @@ ul.checklist li::before{content:"\\2610  ";font-size:1.1em}
 li{margin:.3rem 0}
 """
 
-site_body = body.replace("<table>", '<div class="table-wrap"><table>').replace("</table>", "</table></div>")
+# Make each scrollable table keyboard-focusable, labelled by its caption.
+site_body = re.sub(r"<table>\s*<caption>(.*?)</caption>",
+                   lambda m: f'<div class="table-wrap" role="region" tabindex="0" aria-label="{re.sub("<[^>]+>", "", m.group(1))}"><table>\n<caption>{m.group(1)}</caption>',
+                   body, flags=re.S).replace("</table>", "</table></div>")
+CSS += ".table-wrap:focus-visible{outline:3px solid var(--accent);outline-offset:2px}\n"
 site = f"""<!doctype html>
 <html lang="en">
 <head>
