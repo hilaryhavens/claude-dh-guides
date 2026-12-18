@@ -61,6 +61,19 @@ class Landing(unittest.TestCase):
         self.assertIn("https://hilaryhavens.github.io/ai-use-log/", self.html)
         self.assertIn("/plugin marketplace add hilaryhavens/ai-use-log", self.html)
 
+    def card_for(self, slug):
+        return re.search(rf'<article class="card">(?:(?!</article>).)*href="{slug}/"(?:(?!</article>).)*</article>',
+                         self.html, re.S).group(0)
+
+    def test_cards_state_paid_plan(self):
+        for slug in ["setup-claude-code", "setup-cowork", "setup-web"]:
+            self.assertIn("paid Claude plan", self.card_for(slug), slug)
+
+    def test_cards_match_guides(self):
+        self.assertIn("the github.com website", self.card_for("setup-cowork"))
+        self.assertIn("Superpowers and Playwright installed", self.card_for("dh-features"))
+        self.assertIn("Node.js", self.card_for("plugins-skills"))
+
 
 if __name__ == "__main__":
     unittest.main()

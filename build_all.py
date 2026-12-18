@@ -15,32 +15,32 @@ GUIDES = [
          title="Claude and GitHub Setup", start_here=True,
          audience="Students using any Claude tool: Claude Code, Cowork, Claude Code on the web or the UT AI Hub.",
          covers="Creating a GitHub account and repository, connecting each Claude tool to GitHub, publishing a website with GitHub Pages, and asking GitHub Copilot to build things.",
-         prereq="Nothing. This is the place to start."),
+         prereq="Nothing. This is the place to start; its opening table shows which Claude plan each tool needs."),
     dict(slug="setup-claude-code", old_repo="claude-code-setup-guide", group="Set up",
          title="Installing Claude Code and Connecting GitHub", start_here=False,
          audience="Students working in the terminal on macOS, Windows, Linux or a Chromebook.",
          covers="Installing Claude Code, first sign-in, sandboxing, installing Git and the GitHub CLI, connecting GitHub, and a practice exercise that publishes a website.",
-         prereq="Nothing."),
+         prereq="A paid Claude plan (Pro, $20 a month). The free plan does not include Claude Code."),
     dict(slug="setup-cowork", old_repo="cowork-setup-guide", group="Set up",
          title="Installing Claude Cowork and Connecting GitHub", start_here=False,
          audience="Students who prefer the Claude desktop app to the terminal.",
-         covers="Installing Cowork on macOS, Windows or Linux (or using it from a Chromebook), sandboxing, connecting GitHub with GitHub Desktop, and publishing a one-page website.",
-         prereq="Nothing."),
+         covers="Installing Cowork on macOS, Windows or Linux (or using it from a Chromebook), sandboxing, connecting GitHub with GitHub Desktop or the github.com website, and publishing a one-page website.",
+         prereq="A paid Claude plan (Pro, $20 a month) and a free GitHub account."),
     dict(slug="setup-web", old_repo="claude-code-web-setup-guide", group="Set up",
          title="Connecting GitHub to Claude Code on the Web", start_here=False,
          audience="Students who want to work in a browser with nothing installed.",
          covers="Opening Claude Code on the web, installing the Claude GitHub app, choosing a repository and environment, and running a first task.",
-         prereq="A GitHub account and repository (Part 1 of Claude and GitHub Setup)."),
+         prereq="A paid Claude plan (Pro or above), and a GitHub account and repository (Part 1 of Claude and GitHub Setup)."),
     dict(slug="plugins-skills", old_repo="plugins-skills-guide", group="Extend",
          title="Plugins and Skills: Playwright and Superpowers", start_here=False,
          audience="Students who have a Claude tool set up and want it to plan, test and check its own work.",
          covers="Installing the Playwright and Superpowers plugins in Claude Code and Cowork, the workarounds for Claude Code on the web and the UT AI Hub, and prompts to try.",
-         prereq="One of the setup guides."),
+         prereq="One of the setup guides. Playwright also needs Node.js, except on the web."),
     dict(slug="dh-features", old_repo="claude-dh-features-guide", group="Use and document",
          title="Getting More from Claude Code for Your DH Project", start_here=False,
          audience="Students starting a digital humanities project with Claude Code.",
          covers="The required AI Use Log, habits for every project, working with Superpowers and Playwright, and checking every quotation, citation and fact.",
-         prereq="Installing Claude Code, and ideally Plugins and Skills."),
+         prereq="Claude Code with Superpowers and Playwright installed (see Plugins and Skills)."),
 ]
 
 AI_USE_LOG = dict(
@@ -102,7 +102,7 @@ def card(g: dict) -> str:
     return (f'<article class="card">\n{badge}<h3><a href="{g["slug"]}/">{e(g["title"])}</a></h3>\n'
             f'<p><span class="label">For:</span> {e(g["audience"])}</p>\n'
             f'<p><span class="label">Covers:</span> {e(g["covers"])}</p>\n'
-            f'<p><span class="label">Read first:</span> {e(g["prereq"])}</p>\n</article>')
+            f'<p><span class="label">Before you start:</span> {e(g["prereq"])}</p>\n</article>')
 
 
 def ai_use_log_card() -> str:
