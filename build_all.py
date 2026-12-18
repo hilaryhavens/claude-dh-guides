@@ -90,10 +90,19 @@ footer{margin-top:3rem;color:var(--muted);font-size:.92rem;border-top:1px solid 
 """
 
 
-def guide_css() -> str:
-    """The guides' own stylesheet, so the landing page matches them."""
-    src = (ROOT / "setup-github" / "src" / "build.py").read_text(encoding="utf-8")
-    return re.search(r'CSS = """(.*?)"""', src, re.S).group(1).replace("\\\\", "\\")
+def guide_css(src: str | None = None) -> str:
+    """The guides' own stylesheet, so the landing page matches them.
+
+    Reads the CSS = \"\"\"...\"\"\" block from setup-github/src/build.py (or from `src`, for tests).
+    """
+    if src is None:
+        src = (ROOT / "setup-github" / "src" / "build.py").read_text(encoding="utf-8")
+    match = re.search(r'CSS = """(.*?)"""', src, re.S)
+    if not match:
+        raise RuntimeError('Could not find the CSS = """...""" block in setup-github/src/build.py; '
+                           "the landing page borrows its stylesheet from there. Restore that block "
+                           "or update guide_css() in build_all.py.")
+    return match.group(1).replace("\\\\", "\\")
 
 
 def card(g: dict) -> str:

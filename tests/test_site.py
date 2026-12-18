@@ -1,14 +1,26 @@
 """Checks on the built site. Run: python build_all.py && python -m unittest tests/test_site.py -v"""
 import re
+import sys
 import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+import build_all  # noqa: E402  (the guide list lives in one place: build_all.GUIDES)
+
 NEW = "https://hilaryhavens.github.io/claude-dh-guides/"
-SLUGS = ["setup-github", "setup-claude-code", "setup-cowork", "setup-web",
-         "plugins-skills", "dh-features"]
-OLD_REPOS = ["claude-code-setup-guide", "cowork-setup-guide", "claude-code-web-setup-guide",
-             "claude-github-setup-guide", "plugins-skills-guide", "claude-dh-features-guide"]
+SLUGS = [g["slug"] for g in build_all.GUIDES]
+OLD_REPOS = [g["old_repo"] for g in build_all.GUIDES]
+
+
+class GuideList(unittest.TestCase):
+    def test_six_guides_with_old_repos(self):
+        self.assertEqual(len(SLUGS), 6)
+        self.assertEqual(len(set(OLD_REPOS)), 6)
+
+    def test_guide_css_missing_block_gives_clear_error(self):
+        with self.assertRaisesRegex(RuntimeError, r"setup-github/src/build\.py"):
+            build_all.guide_css("no stylesheet here")
 
 
 def read(p):

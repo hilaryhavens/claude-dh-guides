@@ -17,8 +17,13 @@ PAGES = ["", "setup-github/", "setup-claude-code/", "setup-cowork/", "setup-web/
          "plugins-skills/", "dh-features/"]
 
 
+class QuietHandler(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *args):  # keep the server's request log out of the results
+        pass
+
+
 def main(axe_path: str) -> int:
-    handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(ROOT))
+    handler = functools.partial(QuietHandler, directory=str(ROOT))
     server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
     threading.Thread(target=server.serve_forever, daemon=True).start()
     base = f"http://127.0.0.1:{server.server_address[1]}/"
