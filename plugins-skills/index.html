@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plugins and Skills Guide</title>
+<meta name="description" content="Student guide to installing the Playwright and Superpowers plugins in Claude Code, Claude Cowork, and Claude Code on the web, plus a UT AI Hub workaround.">
+<style>
+:root{--ink:#1f1f1f;--muted:#595959;--accent:#a34e00;--rule:#e2ddd5;--code-bg:#f4f1ec;--bg:#fffdf9;--panel:#ffffff}
+@media (prefers-color-scheme:dark){:root{--ink:#ece9e4;--muted:#b0aaa2;--accent:#ff9b3d;--rule:#3a3632;--code-bg:#26231f;--bg:#181614;--panel:#1f1c19}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Georgia,"Times New Roman",serif}
+main{max-width:820px;margin:0 auto;padding:40px 16px 80px}
+h1{font-size:2.1rem;line-height:1.2;margin:0 0 .3rem}
+h2{font-size:1.45rem;margin:2.6rem 0 .6rem;padding-top:.4rem;border-top:3px solid var(--accent)}
+h3{font-size:1.15rem;margin:1.8rem 0 .4rem}
+.byline{color:var(--muted);margin-top:0}
+a{color:var(--accent)}
+code{font:0.88em/1.4 Consolas,Menlo,monospace;background:var(--code-bg);padding:.1em .3em;border-radius:4px;overflow-wrap:anywhere}
+pre{background:var(--code-bg);padding:12px 14px;border-radius:6px;white-space:pre-wrap;border-left:4px solid var(--accent)}
+pre code{background:none;padding:0;font-size:.9rem;overflow-wrap:anywhere}
+.table-wrap{overflow-x:auto;margin:1rem 0}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+caption{text-align:left;font-weight:bold;padding-bottom:.4rem}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;background:var(--panel);padding:8px 12px;z-index:10}
+th,td{border:1px solid var(--rule);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--code-bg)}
+figure{margin:.9rem 0 1.2rem}
+figure img{max-width:100%;height:auto;border-radius:6px;display:block}
+figcaption{font-style:italic;color:var(--muted);font-size:.92rem;margin-top:.35rem}
+ul.checklist{list-style:none;padding-left:0}
+ul.checklist li::before{content:"\2610  ";font-size:1.1em}
+li{margin:.3rem 0}
+.back{margin:0 0 1.4rem;font-size:.95rem}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<main id="content">
+<p class="back"><a href="../">← All guides</a></p>
+<h1>Plugins &amp; Skills Guide: Playwright and Superpowers</h1>
+<p class="byline">November 14, 2026 · <strong>Written by Claude and Hilary Havens</strong></p>
+<p>The screenshots are provided for your reference. If your screen looks a little different, the site has probably been updated: look for the same button names.</p>
+
+<h2>What you're installing and why</h2>
+<p>This sheet shows you how to add two plugins, <strong>Playwright</strong> and <strong>Superpowers</strong>, to the Claude tool you use for this class. Both are free and come from Anthropic's official plugin marketplace.</p>
+<ul>
+<li>A <strong>skill</strong> is a set of written instructions Claude loads when a task calls for it, like a recipe card for a particular kind of job. Claude picks the right skill by itself, or you can name one.</li>
+<li>A <strong>plugin</strong> is a package that can hold skills, slash commands, and <strong>connectors</strong> (MCP servers: small programs that let Claude use outside tools). Installing a plugin adds everything inside it at once.</li>
+<li><strong>Playwright</strong> gives Claude a web browser it can control. Claude can open your website, click through it, fill in forms, and take screenshots, so it can check its own work.</li>
+<li><strong>Superpowers</strong> is a set of working-method skills. Before building, Claude brainstorms with you and asks questions. Then it writes a plan and checks its work before it says the job is done.</li>
+</ul>
+
+<h3>Which tool can do this?</h3>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Scrollable table"><table>
+<caption>Plugin support in each Claude tool</caption>
+<thead><tr><th scope="col">Tool</th><th scope="col">Playwright</th><th scope="col">Superpowers</th><th scope="col">Where you install</th></tr></thead>
+<tbody>
+<tr><td>Claude Code (terminal or desktop app)</td><td>Yes</td><td>Yes</td><td>The <code>/plugin</code> command</td></tr>
+<tr><td>Claude Cowork</td><td>Yes</td><td>Yes</td><td>Customize panel in the desktop app</td></tr>
+<tr><td>Claude Code on the web</td><td>Yes, by asking Claude</td><td>Yes, saved as skills in your repo</td><td>Your GitHub repository (no plugin menu)</td></tr>
+<tr><td>UT AI Hub</td><td>No</td><td>No (you can paste a skill's text by hand)</td><td>Not available</td></tr>
+</tbody>
+</table></div>
+
+<h2>Part 1: Claude Code (terminal or desktop app)</h2>
+<p>You install plugins by typing slash commands. A plugin you install here works in every project on your computer.</p>
+<p><strong>Before you start:</strong> Playwright needs <strong>Node.js</strong>. Check by typing <code>node --version</code> in a terminal. If you get an error, install the LTS version from <a href="https://nodejs.org">nodejs.org</a>, then reopen your terminal.</p>
+<ol>
+<li>Open Claude Code. In a terminal, <code>cd</code> into your class folder and type <code>claude</code>.</li>
+<li>Type <code>/plugin</code> and press Enter. A menu opens with tabs for <strong>Discover</strong>, <strong>Installed</strong>, and <strong>Marketplaces</strong>.</li>
+<li>On the <strong>Discover</strong> tab, type <code>playwright</code> to search. Select it, press Enter, and choose <strong>Install for you (user scope)</strong>.</li>
+<li>Search again for <code>superpowers</code> and install it the same way.</li>
+<li>Quit Claude Code (type <code>/exit</code>) and start it again with <code>claude</code>. New plugins load when a session starts.</li>
+</ol>
+<p>If you prefer to type commands instead of using the menu, these do the same thing:</p>
+<pre><code>/plugin install playwright@claude-plugins-official
+/plugin install superpowers@claude-plugins-official</code></pre>
+<p><strong>Check that it worked:</strong></p>
+<ul>
+<li>Type <code>/plugin</code> and open the <strong>Installed</strong> tab. Both plugins should be listed and enabled.</li>
+<li>Type <code>/mcp</code>. You should see <code>playwright</code> with a status of connected.</li>
+<li>Type <code>/skills</code>. You should see skills that start with <code>superpowers:</code>, such as <code>superpowers:brainstorming</code>.</li>
+</ul>
+<p>You can also check from a regular terminal (outside Claude) with <code>claude plugin list</code>.</p>
+<figure><img src="images/plugin-list.png" alt="PowerShell window showing claude plugin list, with playwright and superpowers from claude-plugins-official both enabled." width="722" height="301"></figure>
+<p>The first time Claude uses Playwright, it may ask permission to run a browser tool. Approve it. If Claude says the browser is missing, ask it: "Install the Playwright browser for me."</p>
+
+<h2>Part 2: Claude Cowork</h2>
+<p>Cowork and the Claude app share one point-and-click plugin catalog. Cowork needs a paid Claude plan, so use your own Pro account.</p>
+<ol>
+<li>Open the Claude desktop app (or claude.ai in your browser).</li>
+<li>In the left sidebar, click <strong>Customize</strong>.
+<figure><img src="images/customize-sidebar.png" alt="Claude sidebar with New, Search, Projects, Artifacts, Scheduled, and Customize." width="290" height="254"></figure></li>
+<li>Click the <strong>Plugins</strong> tab, then <strong>Discover</strong>. This is Anthropic's plugin catalog.</li>
+<li>Type <code>superpowers</code> in the search box. Many look-alikes appear. Pick the one named <strong>Superpowers</strong> with a check mark, from <strong>obra/superpowers</strong>, and click <strong>Add</strong>.
+<figure><img src="images/search-superpowers.png" alt="Plugin search for superpowers: the verified Superpowers plugin from obra/superpowers at the top, with an Add button, above look-alikes marked Community." width="992" height="314"></figure></li>
+<li>Search for <code>playwright</code>. Pick <strong>playwright</strong> with a check mark, from <strong>anthropics/claude-plugins-official</strong>, and click <strong>Add</strong>. You can click its name first to read what it does.
+<figure><img src="images/search-playwright.png" alt="Plugin search for playwright: the verified playwright plugin from anthropics/claude-plugins-official at the top, with an Add button." width="992" height="252"></figure>
+<figure><img src="images/playwright-detail.png" alt="Playwright plugin page: from Anthropic Directory, a description of browser automation, and an Add button at the top right." width="992" height="352"></figure></li>
+<li>Start a new Cowork task so the plugins load.</li>
+</ol>
+<p><strong>Check that it worked:</strong> On Customize &gt; Plugins, the Yours tab should list both. In a new task, ask: "What skills and tools do you have from plugins?"</p>
+<p>Plugins you add in Cowork are tied to your Claude account. They also show up in Claude Code when you sign in with the same account. To remove one, go to <strong>Customize &gt; Plugins</strong> and click <strong>Remove</strong>.</p>
+<p>Avoid plugins marked Community unless your instructor names them. Anyone can publish those.</p>
+
+<h2>Part 3: Claude Code on the web</h2>
+<p>Claude Code on the web (claude.ai/code) runs on a fresh cloud computer each session. It has no plugin menu, and it ignores plugins you installed on your laptop. Instead, you save things inside your GitHub repository, because the cloud computer copies your repo at the start of every session.</p>
+<h3>Superpowers: save its skills in your repo</h3>
+<p>Skills saved in your repo's <code>.claude/skills</code> folder load automatically in web sessions. Set this up once per repository:</p>
+<ol>
+<li>Go to <a href="https://claude.ai/code">claude.ai/code</a> and start a session on your class repository (for example, <code>dh_class</code>).</li>
+<li>Paste this request:
+<pre><code>Download the skills folder from https://github.com/obra/superpowers and copy each skill into .claude/skills/ in this repository. Keep the license file. Then commit and push the change.</code></pre></li>
+<li>When Claude finishes, start a <strong>new</strong> session on the same repo. Type <code>/</code> and look for skills such as <code>brainstorming</code> in the list.</li>
+</ol>
+<p>The Superpowers skills folder on GitHub. Each folder is one skill:</p>
+<figure><img src="images/superpowers-skills-folder.png" alt="GitHub folder obra/superpowers/skills listing brainstorming, executing-plans, systematic-debugging, test-driven-development, and other skill folders." width="542" height="684"></figure>
+<h3>Playwright: just ask for it</h3>
+<p>Every web session already has Node.js and the Chrome browser installed. You don't need the plugin. Ask Claude to use the Playwright library directly:</p>
+<pre><code>Use Playwright with the preinstalled Chrome to open my site at https://YOUR-USERNAME.github.io/dh_class/, take a screenshot at phone width, and check that every link works.</code></pre>
+<p>Claude installs the Playwright library in its cloud computer for that session. Your repo doesn't change unless you ask it to save the test script.</p>
+<p><strong>If Claude offers a plugin card with an Add button:</strong> clicking <strong>Add</strong> turns that plugin on for your claude.ai account. That's fine to accept for Playwright or Superpowers.</p>
+
+<h2>Part 4: UT AI Hub</h2>
+<p>The UT AI Hub is a chat window, so it can't install plugins. It can't run a browser either, which means Playwright won't work there.</p>
+<p>You can still borrow the Superpowers <em>way of working</em> by pasting instructions at the start of a chat. Copy this prompt before you describe your project:</p>
+<pre><code>Before you write any code, brainstorm with me. Ask me one question at a time about what I want to build, who it is for, and what "done" looks like. Then propose two or three approaches and recommend one. After I approve, write a short step-by-step plan. Build one step at a time, and tell me how to check each step before moving on.</code></pre>
+<p>To test your site in the AI Hub, open it in your own browser. Then paste any error messages or describe what looks wrong. The other three tools can do this checking for you.</p>
+
+<h2>Try it out</h2>
+<p>Once both plugins are installed, test each one with a short prompt.</p>
+<p><strong>Superpowers:</strong> Ask Claude to help you plan an improvement to your own project:</p>
+<pre><code>I want to improve this project that I have been working on. [Include name of project and attachments.] Can you help me plan it?</code></pre>
+<p>If Superpowers is working, Claude won't start writing code right away. It will ask you questions one at a time and suggest a few approaches. Then it will write a plan for you to approve.</p>
+<p><strong>Playwright:</strong> Ask Claude to look at one of your own repositories:</p>
+<pre><code>Can you look at one of the GitHub repositories you helped me build [include name] and tell me what it contains using Playwright?</code></pre>
+<p>A browser window may open while Claude works. That's normal. Later, ask Claude to open your own GitHub Pages site and check that the links work and it looks right on a phone-sized screen.</p>
+
+<h2>Troubleshooting</h2>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Scrollable table"><table>
+<caption>Common problems and fixes</caption>
+<thead><tr><th scope="col">Problem</th><th scope="col">What to try</th></tr></thead>
+<tbody>
+<tr><td><code>/plugin</code> says "unknown command"</td><td>Update Claude Code: type <code>claude update</code> in a terminal, then restart it.</td></tr>
+<tr><td>Plugin installed, but nothing changed</td><td>Start a new session. Plugins load only when a session starts.</td></tr>
+<tr><td>Playwright shows as failed in <code>/mcp</code></td><td>Install Node.js from nodejs.org, then restart your computer and Claude.</td></tr>
+<tr><td>"Browser not installed" error</td><td>Ask Claude: "Install the Playwright Chromium browser."</td></tr>
+<tr><td>Claude skips brainstorming</td><td>Say "Use the superpowers brainstorming skill" at the start of your request.</td></tr>
+<tr><td>Claude keeps asking permission for browser steps</td><td>Approve each one. On your own computer you can choose "don't ask again" for Playwright tools.</td></tr>
+</tbody>
+</table></div>
+
+<h2>Sources</h2>
+<ul>
+<li><a href="https://code.claude.com/docs/en/plugins/install.md">Install plugins (Claude Code docs)</a></li>
+<li><a href="https://code.claude.com/docs/en/plugins/anthropic-marketplaces.md">Anthropic's plugin marketplaces</a></li>
+<li><a href="https://code.claude.com/docs/en/skills.md">Skills (Claude Code docs)</a></li>
+<li><a href="https://code.claude.com/docs/en/claude-code-on-the-web.md">Claude Code on the web</a> and <a href="https://code.claude.com/docs/en/cloud-environments.md">cloud environments</a></li>
+<li><a href="https://claude.com/docs/cowork/guide/plugins.md">Plugins in Cowork</a></li>
+<li><a href="https://github.com/obra/superpowers">Superpowers on GitHub</a></li>
+</ul>
+
+</main>
+</body>
+</html>

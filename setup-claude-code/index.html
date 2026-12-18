@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Code Setup Guide</title>
+<meta name="description" content="Student guide to installing Claude Code, sandboxing it to a course folder, connecting GitHub, and publishing a first website.">
+<style>
+:root{--ink:#1f1f1f;--muted:#595959;--accent:#a34e00;--rule:#e2ddd5;--code-bg:#f4f1ec;--bg:#fffdf9;--panel:#ffffff}
+@media (prefers-color-scheme:dark){:root{--ink:#ece9e4;--muted:#b0aaa2;--accent:#ff9b3d;--rule:#3a3632;--code-bg:#26231f;--bg:#181614;--panel:#1f1c19}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Georgia,"Times New Roman",serif}
+main{max-width:820px;margin:0 auto;padding:40px 20px 80px}
+h1{font-size:2.1rem;line-height:1.2;margin:0 0 .3rem}
+h2{font-size:1.45rem;margin:2.6rem 0 .6rem;padding-top:.4rem;border-top:3px solid var(--accent)}
+.byline{color:var(--muted);margin-top:0}
+a{color:var(--accent)}
+code{font:0.88em/1.4 Consolas,Menlo,monospace;background:var(--code-bg);padding:.1em .3em;border-radius:4px}
+pre{background:var(--code-bg);padding:12px 14px;border-radius:6px;overflow-x:auto;border-left:4px solid var(--accent)}
+pre code{background:none;padding:0;font-size:.9rem}
+.table-wrap{overflow-x:auto;margin:1rem 0}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+caption{text-align:left;font-weight:bold;padding-bottom:.4rem}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;background:var(--panel);padding:8px 12px;z-index:10}
+th,td{border:1px solid var(--rule);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--code-bg)}
+figure{margin:1.2rem 0}
+figure img{max-width:100%;height:auto;border:1px solid var(--rule);border-radius:6px;display:block}
+figcaption{font-style:italic;color:var(--muted);font-size:.92rem;margin-top:.35rem}
+blockquote{margin:.8rem 0;padding:10px 14px;background:var(--panel);border:1px solid var(--rule);border-left:4px solid var(--accent);border-radius:4px;font-family:Consolas,Menlo,monospace;font-size:.92rem}
+ul.checklist{list-style:none;padding-left:0}
+ul.checklist li::before{content:"\2610  ";font-size:1.1em}
+li{margin:.3rem 0}
+.back{margin:0 0 1.4rem;font-size:.95rem}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<main id="content">
+<p class="back"><a href="../">← All guides</a></p>
+<h1>Student Guide: Installing Claude Code and Connecting GitHub</h1>
+<p class="byline">Nov 6, 2026 · <strong>Written by Claude and Hilary Havens</strong></p>
+
+<p>This guide contains instructions on how to install Claude Code on Windows, Apple, Linux, and Chromebook systems, and - once that is done - how to connect Claude to your GitHub account so that Claude can create and publish projects. If all goes smoothly, this process can take about 20 minutes: you will install Claude Code with one command for your system, sign in, then install Git and the GitHub CLI and run <code>gh auth login</code>.</p>
+
+<h2>Before you start</h2>
+<p>Everyone needs a paid Claude account, which you can purchase at <a href="https://claude.ai/">claude.ai</a>. I recommend purchasing the Pro account, which costs $20 a month. The free claude.ai plan does not include Claude Code. I also have three free 1-week passes that I can share. If you are unwilling / unable to purchase a one-month Claude subscription, please email me (<a href="mailto:hhavens1@utk.edu">hhavens1@utk.edu</a>), and I will share my referral link with you. <strong>You will have to cancel within 1 week if you do not want to be charged the monthly rate.</strong> If you are unable to install Claude on your computer, you can also use <a href="https://aihub.tennessee.edu">UT's AI Hub</a> for this section of the class, but you will have to do much more work to achieve similar results because it will not be able to build projects in GitHub.</p>
+<p>For this process, you will also need a free GitHub account (<a href="https://github.com/signup">github.com/signup</a>), about 4 GB of RAM, and a supported system: macOS 13+, Windows 10 (1809) or later, or Ubuntu 20.04+ / Debian 10+.</p>
+<p>Everything below happens in a terminal. How to open one:</p>
+<div class="table-wrap"><table>
+<caption>How to open a terminal on each system</caption>
+<tr><th scope="col">System</th><th scope="col">How to open a terminal</th></tr>
+<tr><td>macOS</td><td>Press Cmd+Space, type <strong>Terminal</strong>, press Return</td></tr>
+<tr><td>Windows</td><td>Press the Start key, type <strong>PowerShell</strong>, open <strong>Windows PowerShell</strong> (not as Administrator)</td></tr>
+<tr><td>Linux</td><td>Press Ctrl+Alt+T, or find <strong>Terminal</strong> in the app menu</td></tr>
+<tr><td>Chromebook</td><td>Settings &gt; Advanced &gt; Developers &gt; turn on <strong>Linux development environment</strong>, then open the <strong>Terminal</strong> app</td></tr>
+</table></div>
+<p>Tip for students: copy each command exactly, paste it into the terminal, and press Enter. Close and reopen the terminal after installing anything.</p>
+
+<h2>Install on macOS</h2>
+<p>In Terminal, run the recommended installer:</p>
+<pre><code>curl -fsSL https://claude.ai/install.sh | bash</code></pre>
+<p>Students who already use Homebrew can run this instead:</p>
+<pre><code>brew install --cask claude-code</code></pre>
+<p>The installer version updates itself; the Homebrew version needs <code>brew upgrade claude-code</code> from time to time.</p>
+<h3>If Terminal can't find claude</h3>
+<p>If you type <code>claude</code> and Terminal answers <code>zsh: command not found: claude</code>, Claude is usually installed, but your Mac doesn't know where to look for it. The installer puts Claude in a hidden folder, <code>~/.local/bin</code>, and many Macs don't search that folder. These steps tell your Mac where to look. You only need to do them once.</p>
+<ol>
+<li><p>Quit Terminal (<strong>Command + Q</strong>) and reopen it. Type <code>claude --version</code>. If it prints a version number, you're done: the old window just hadn't caught up.</p></li>
+<li><p>Check that Claude is really installed. Type:</p>
+<pre><code>ls ~/.local/bin/claude</code></pre>
+<p>If it prints something like <code>/Users/yourname/.local/bin/claude</code>, Claude is installed: go to step 3. If it prints <code>No such file or directory</code>, the install didn't finish. Run the install command at the top of this section again, let it finish, and read what it prints.</p></li>
+<li><p>Check which shell your Terminal uses. Type:</p>
+<pre><code>echo $0</code></pre>
+<p>Most Macs print <code>-zsh</code>. If yours prints <code>-bash</code>, use the bash version in step 4.</p></li>
+<li><p>Add Claude's folder to the places your Mac searches. Copy both lines, paste them into Terminal, and press <strong>Return</strong>:</p>
+<pre><code>echo 'export PATH="$HOME/.local/bin:$PATH"' &gt;&gt; ~/.zshrc
+source ~/.zshrc</code></pre>
+<p>Nothing appears when it works. Copy the lines exactly: the single quotes matter, and the two arrows <code>&gt;&gt;</code> add a line to the file (one arrow would erase it). If step 3 printed <code>-bash</code>, use this version instead:</p>
+<pre><code>echo 'export PATH="$HOME/.local/bin:$PATH"' &gt;&gt; ~/.bash_profile
+source ~/.bash_profile</code></pre></li>
+<li><p>Quit Terminal (<strong>Command + Q</strong>), reopen it, and type <code>claude --version</code>. It should print something like <code>2.1.319 (Claude Code)</code>.</p></li>
+</ol>
+<p>If it still doesn't work:</p>
+<ul>
+<li><strong>Check that the line was saved.</strong> Type <code>grep '.local/bin' ~/.zshrc</code>. It should print the <code>export PATH</code> line. If it prints nothing, repeat step 4.</li>
+<li><strong><code>zsh: permission denied: /Users/yourname/.zshrc</code></strong> in step 4: type <code>chmod u+w ~/.zshrc</code>, then repeat step 4. If that also says permission denied, stop and ask the instructor.</li>
+<li><strong>Anything else:</strong> send the instructor a screenshot of your Terminal window.</li>
+</ul>
+
+<h3>Install Homebrew on a Mac</h3>
+<p>Homebrew is a free tool that installs command-line programs on a Mac. You will need it later in this guide to install the GitHub CLI (<code>brew install gh</code>). To see whether you already have it, type <code>brew --version</code> in Terminal. If it prints a version number, skip to the next section.</p>
+<p>Before you start, check two things:</p>
+<ul>
+<li><strong>Your macOS version.</strong> Click the Apple menu, then <strong>About This Mac</strong>. Homebrew officially supports macOS Sequoia (15) and newer. Versions 11 to 14 may work but are unsupported. If your Mac is older than that, skip Homebrew and use the <code>gh</code> installer from <a href="https://cli.github.com">cli.github.com</a> in the Git section below.</li>
+<li><strong>Your account.</strong> You must be signed in to a Mac account with administrator rights, and you need its password.</li>
+</ul>
+<ol>
+<li><p>Open Terminal: press <strong>Command + Space</strong>, type <code>Terminal</code>, and press <strong>Return</strong>.</p></li>
+<li><p>Copy this whole line, paste it into Terminal, and press <strong>Return</strong>:</p>
+<pre><code>/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"</code></pre></li>
+<li><p>When Terminal shows <code>Password:</code>, type your Mac login password and press <strong>Return</strong>. Nothing appears while you type, not even dots. That is normal.</p></li>
+<li><p>The script lists what it is about to install and says <code>Press RETURN/ENTER to continue</code>. Press <strong>Return</strong>.</p></li>
+<li><p>If your Mac lacks Apple's Command Line Tools, the script downloads them. This can take 5 to 15 minutes. Leave Terminal open. If a pop-up asks to install the tools, click <strong>Install</strong> and accept the license.</p></li>
+<li><p>When it finishes, Terminal prints <code>Installation successful!</code> followed by a <strong>Next steps</strong> section. On a Mac with Apple silicon (M1 or later), you must run the commands listed under Next steps, or Terminal will not find <code>brew</code>. Copy them from your own Terminal window. They usually look like this:</p>
+<pre><code>echo &gt;&gt; ~/.zprofile
+echo 'eval "$(/opt/homebrew/bin/brew shellenv)"' &gt;&gt; ~/.zprofile
+eval "$(/opt/homebrew/bin/brew shellenv)"</code></pre>
+<p>Older Intel Macs install Homebrew in <code>/usr/local</code>, which Terminal already searches, so they usually show no Next steps.</p></li>
+<li><p>Quit Terminal (<strong>Command + Q</strong>), reopen it, and type <code>brew --version</code>. It should print something like <code>Homebrew 4.6.0</code>.</p></li>
+</ol>
+<p>If step 7 says <code>zsh: command not found: brew</code>, you skipped step 6: run those lines, then reopen Terminal. To check the whole setup, run <code>brew doctor</code>. The reply <code>Your system is ready to brew.</code> means all is well.</p>
+
+<h2>Install on Windows</h2>
+<p>Install <a href="https://git-scm.com/downloads/win">Git for Windows</a> first, accepting the default options. It is optional for Claude Code, but students need Git for the GitHub steps anyway, and it gives Claude Code a Bash shell to work in.</p>
+<figure><img src="images/git-for-windows.png" alt="The Git for Windows download page on git-scm.com, with the &quot;Click here to download&quot; link at the top."><figcaption>The Git for Windows download page. Click "Click here to download," run the file, and accept every default.</figcaption></figure>
+<p>Then, in <strong>PowerShell</strong> (no Administrator rights needed):</p>
+<pre><code>irm https://claude.ai/install.ps1 | iex</code></pre>
+<p>If a student is in the older <strong>Command Prompt (CMD)</strong> instead:</p>
+<pre><code>curl -fsSL https://claude.ai/install.cmd -o install.cmd &amp;&amp; install.cmd &amp;&amp; del install.cmd</code></pre>
+<p>Alternative for students who use WinGet:</p>
+<pre><code>winget install Anthropic.ClaudeCode</code></pre>
+<p>The two most common mix-ups have telltale errors:</p>
+<ul>
+<li><code>'irm' is not recognized</code> means they are in CMD: use the CMD command, or open PowerShell.</li>
+<li><code>The token '&amp;&amp;' is not a valid statement separator</code> means they are in PowerShell: use the PowerShell command.</li>
+</ul>
+<figure><img src="images/windows-cmd-error.png" alt="Command Prompt showing the error: 'irm' is not recognized as an internal or external command."><figcaption>What the wrong-shell mistake looks like: the PowerShell command typed into Command Prompt.</figcaption></figure>
+<p>Students who already use WSL (Windows Subsystem for Linux) should open their WSL terminal and follow the Linux steps there instead.</p>
+
+<h2>Install on Linux and Chromebook</h2>
+<p>On Linux, WSL, or a Chromebook's Linux terminal, run:</p>
+<pre><code>curl -fsSL https://claude.ai/install.sh | bash</code></pre>
+<p>If the terminal says <code>curl: command not found</code> (common on fresh Chromebook Linux), install it first with <code>sudo apt update &amp;&amp; sudo apt install -y curl</code>, then rerun the command above.</p>
+<figure><img src="images/chromebook-curl.png" alt="Chromebook Linux terminal: curl not found, then curl installed with apt, then the install command run again."><figcaption>Chromebook: the curl error, the fix, and the install command run again.</figcaption></figure>
+<p>Chromebooks need the Linux development environment turned on (see Before you start). School-managed Chromebooks may block it; those students can use <a href="https://claude.ai/code">Claude Code on the web</a> or the <a href="https://aihub.tennessee.edu">UT AI Hub</a> instead.</p>
+
+<h2>First launch and sign-in</h2>
+<p>Close the terminal, open a new one, and check the install:</p>
+<pre><code>claude --version</code></pre>
+<p>It should print a version number such as <code>2.1.211 (Claude Code)</code>. Then start Claude Code:</p>
+<pre><code>claude</code></pre>
+<p>A browser window opens. Students sign in with their Claude account and approve access, then return to the terminal. Type <code>/exit</code> (or press Ctrl+C twice) to quit.</p>
+<p>If anything looks wrong, <code>claude doctor</code> prints a health check with suggested fixes.</p>
+
+<h2>Sandbox your work with Claude</h2>
+<p>In order to "sandbox" your work with Claude, or isolate it so that it doesn't interfere with the rest of your files, you should always start Claude Code from one course folder, and adjust a settings file to stop Claude from reading or changing files outside it. On Mac, Linux, and WSL2, the sandbox also enforces this at the operating-system level for every command Claude runs.</p>
+<p>There are two layers, and they cover different things:</p>
+<div class="table-wrap"><table>
+<caption>The two layers of protection, and which systems support each</caption>
+<tr><th scope="col">Layer</th><th scope="col">What it restricts</th><th scope="col">macOS</th><th scope="col">Linux / Chromebook / WSL2</th><th scope="col">Windows (PowerShell)</th></tr>
+<tr><td>Folder lock (settings file)</td><td>Claude's own read, edit, and write tools</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Sandbox</td><td>Every terminal command Claude runs: file writes and internet access</td><td>Yes, built in</td><td>Yes, after one install</td><td>No: use WSL2 for this layer</td></tr>
+</table></div>
+<ol>
+<li><p>Make a course folder and always start Claude from inside it. Claude's working folder is wherever the terminal is when <code>claude</code> is typed, so never start it from the home folder.</p>
+<p>macOS, Linux, Chromebook, WSL:</p>
+<pre><code>mkdir -p ~/claude-class
+cd ~/claude-class</code></pre>
+<p>Windows PowerShell:</p>
+<pre><code>mkdir $HOME\claude-class
+cd $HOME\claude-class</code></pre></li>
+<li><p>Linux, Chromebook, and WSL2 only: install the two sandbox helpers. Mac needs nothing.</p>
+<pre><code>sudo apt-get install -y bubblewrap socat</code></pre></li>
+<li><p>Open the user settings file in a text editor. It applies every time the student runs Claude.</p>
+<p>macOS, Linux, Chromebook, WSL:</p>
+<pre><code>mkdir -p ~/.claude
+nano ~/.claude/settings.json</code></pre>
+<p>Windows PowerShell:</p>
+<pre><code>mkdir -Force $HOME\.claude
+notepad $HOME\.claude\settings.json</code></pre></li>
+<li><p>Paste this in exactly, save, and close the editor (in nano: Ctrl+O, Enter, Ctrl+X). If the file already has text in it, stop and ask the instructor rather than overwrite it.</p>
+<pre><code>{
+  "sandbox": {
+    "enabled": true,
+    "filesystem": {
+      "denyRead": ["~/.ssh", "~/.aws"]
+    },
+    "network": {
+      "allowedDomains": ["github.com", "api.github.com"]
+    }
+  },
+  "permissions": {
+    "disableBypassPermissionsMode": "disable",
+    "blockReadsOutsideWorkingDirectories": true,
+    "blockWritesOutsideWorkingDirectories": true,
+    "deny": ["Read(~/.ssh/**)", "Read(~/.aws/**)"]
+  }
+}</code></pre></li>
+<li><p>Start Claude from the course folder and confirm it worked. Type <code>/sandbox</code> to see that the sandbox is on (Mac, Linux, WSL2), and <code>/status</code> to see that the settings file loaded.</p></li>
+<li><p>Try to break it. Ask Claude: "List the files in my Documents folder." It should refuse, because Documents is outside the course folder.</p></li>
+</ol>
+<p>What each setting does:</p>
+<div class="table-wrap"><table>
+<caption>What each setting in settings.json does</caption>
+<tr><th scope="col">Setting</th><th scope="col">Effect</th></tr>
+<tr><td><code>sandbox.enabled</code></td><td>Runs Claude's terminal commands inside the operating system's sandbox: they can write only in the course folder and a temp folder</td></tr>
+<tr><td><code>sandbox.filesystem.denyRead</code></td><td>Sandboxed commands cannot read the student's SSH keys or cloud credentials</td></tr>
+<tr><td><code>sandbox.network.allowedDomains</code></td><td>Sandboxed commands reach only GitHub; any other site needs the student's approval</td></tr>
+<tr><td><code>blockReadsOutsideWorkingDirectories</code></td><td>Claude's file tools refuse to read anything outside the folder it was started in</td></tr>
+<tr><td><code>blockWritesOutsideWorkingDirectories</code></td><td>Claude's file tools refuse to create or edit anything outside that folder</td></tr>
+<tr><td><code>disableBypassPermissionsMode</code></td><td>Turns off the mode that skips permission prompts, so Claude always asks first</td></tr>
+<tr><td><code>permissions.deny</code></td><td>A second lock on the SSH and cloud-credential folders</td></tr>
+</table></div>
+<p>Things to know before class:</p>
+<ul>
+<li><strong>Windows without WSL2:</strong> the folder lock works, but terminal commands are not sandboxed. Students should read each command before approving it. For full protection, run Claude inside WSL2 and follow the Linux steps.</li>
+<li><strong>A blocked command:</strong> if a command fails inside the sandbox, Claude may ask to rerun it outside. That needs the student's approval, and "No" is the safe answer when unsure.</li>
+<li><strong>Version:</strong> the write lock needs Claude Code 2.1.314 or later. Check with <code>claude --version</code>; run <code>claude update</code> if it is older.</li>
+<li><strong>Lab computers:</strong> an administrator can put the same settings in a managed file that students cannot change: <code>/Library/Application Support/ClaudeCode/managed-settings.json</code> (Mac), <code>/etc/claude-code/managed-settings.json</code> (Linux), or <code>C:\Program Files\ClaudeCode\managed-settings.json</code> (Windows).</li>
+</ul>
+
+<h2>Install Git and the GitHub CLI</h2>
+<p>Claude Code talks to GitHub through two tools: <code>git</code> (version control) and <code>gh</code> (the GitHub command-line tool, which handles sign-in, repos, and pull requests).</p>
+<div class="table-wrap"><table>
+<caption>Commands to install Git and the GitHub CLI</caption>
+<tr><th scope="col">System</th><th scope="col">Install command</th></tr>
+<tr><td>macOS</td><td><code>xcode-select --install</code> (gives Git), then, once Homebrew is installed (see the Mac section above), <code>brew install gh</code></td></tr>
+<tr><td>Windows</td><td>Git for Windows (installed above), then <code>winget install --id GitHub.cli</code></td></tr>
+<tr><td>Linux / Chromebook / WSL</td><td><code>sudo apt install -y git</code>, then follow <a href="https://github.com/cli/cli/blob/trunk/docs/install_linux.md">GitHub's Linux install steps for gh</a></td></tr>
+</table></div>
+<figure><img src="images/github-cli.png" alt="The cli.github.com home page, showing the WinGet install command and a Copy button."><figcaption>cli.github.com shows the right install command for your system; the menu on the left of the box switches between options.</figcaption></figure>
+<p>Mac students without Homebrew can download the <code>gh</code> installer from <a href="https://cli.github.com">cli.github.com</a> instead. Reopen the terminal, then confirm both work with <code>git --version</code> and <code>gh --version</code>.</p>
+<figure><img src="images/windows-versions.png" alt="PowerShell showing version numbers from claude --version, git --version, and gh --version."><figcaption>Windows: all three tools installed. Version numbers will differ; any number means it worked.</figcaption></figure>
+<figure><img src="images/mac-versions.png" alt="Mac Terminal showing version numbers from claude --version, git --version, and gh --version."><figcaption>macOS: the same three checks in Terminal.</figcaption></figure>
+<figure><img src="images/linux-versions.png" alt="Linux terminal showing version numbers from claude --version, git --version, and gh --version."><figcaption>Linux, WSL, or Chromebook: the same three checks.</figcaption></figure>
+
+<h2>Connect to GitHub</h2>
+<p>This is the same on every system. It takes three commands.</p>
+<ol>
+<li><p>Sign in to GitHub from the terminal:</p>
+<pre><code>gh auth login</code></pre>
+<p>Choose <strong>GitHub.com</strong>, then <strong>HTTPS</strong>, answer <strong>Yes</strong> to "Authenticate Git with your GitHub credentials," and pick <strong>Login with a web browser</strong>. Copy the one-time code shown, press Enter, and paste it into the browser page.</p>
+<figure><img src="images/windows-gh-login.png" alt="PowerShell showing a completed gh auth login, ending with: Logged in as your-username."><figcaption>Windows: a completed <code>gh auth login</code>. Use the arrow keys and Enter to pick each answer. Each student's one-time code will differ.</figcaption></figure>
+<figure><img src="images/mac-gh-login.png" alt="Mac Terminal showing a completed gh auth login, ending with: Logged in as your-username."><figcaption>macOS: the questions and answers are identical.</figcaption></figure>
+<figure><img src="images/linux-gh-login.png" alt="Linux terminal showing a completed gh auth login, ending with: Logged in as your-username."><figcaption>Linux, WSL, or Chromebook: identical again. If no browser opens on its own, open github.com/login/device yourself and enter the code.</figcaption></figure></li>
+<li><p>Tell Git who you are (use the email on your GitHub account):</p>
+<pre><code>git config --global user.name "Your Name"
+git config --global user.email "you@example.com"</code></pre></li>
+<li><p>Check the connection:</p>
+<pre><code>gh auth status</code></pre>
+<p>It should say "Logged in to github.com account (your username)."</p>
+<figure><img src="images/windows-gh-status.png" alt="PowerShell showing gh auth status with a check mark and: Logged in to github.com account your-username."><figcaption>Windows: a successful check. The green check mark and your own username are what matter.</figcaption></figure>
+<figure><img src="images/mac-gh-status.png" alt="Mac Terminal showing gh auth status with a check mark and: Logged in to github.com account your-username."><figcaption>macOS: a successful check.</figcaption></figure>
+<figure><img src="images/linux-gh-status.png" alt="Linux terminal showing gh auth status with a check mark and: Logged in to github.com account your-username."><figcaption>Linux, WSL, or Chromebook: a successful check. On some Linux systems the word in parentheses is a file path instead of keyring; that is fine.</figcaption></figure></li>
+</ol>
+<p>That is all Claude Code needs. When a student asks Claude to commit, push, or open a pull request, it uses these same <code>git</code> and <code>gh</code> tools and the login they just made. Claude asks permission before running each command, so students stay in control.</p>
+
+<h2>Practice exercise: vibe code and publish a website</h2>
+<p>If you finish the installation before the end of class, I recommend trying the following short exercise to confirm every piece works together.</p>
+<p>In this exercise you will "vibe code": you describe what you want in plain English, and Claude writes the code. You will build a one-page website about a book you love, save it to GitHub, and publish it on the web with GitHub Pages. Everything happens in your terminal (PowerShell on Windows, Terminal on Mac, the Linux terminal on Linux or a Chromebook). Allow about 30 minutes.</p>
+<p>Your website will be public, so anyone with the link can see it. Do not put your address, phone number, student ID, or anything else private on it.</p>
+<ol>
+<li><p>Open your terminal, go to your course folder, make a folder for the website, and start Claude there.</p>
+<p>Windows PowerShell:</p>
+<pre><code>cd $HOME\claude-class
+mkdir my-first-site
+cd my-first-site
+claude</code></pre>
+<p>Mac, Linux, or Chromebook:</p>
+<pre><code>cd ~/claude-class
+mkdir my-first-site
+cd my-first-site
+claude</code></pre></li>
+<li><p>Ask Claude to build the page. Type this request, filling in your own book, and press Enter:</p>
+<blockquote>Build a one-page website about a book I love: [title] by [author]. Put everything in a single file called index.html, with the styling included. Give it a title, a short summary, three reasons I recommend the book, and a favorite quotation. Make it look good on a phone.</blockquote>
+<p>Claude will show you the file it wants to create and ask permission. Approve it.</p></li>
+<li><p>Look at your page. Open the my-first-site folder in File Explorer (Windows), Finder (Mac), or the Files app under Linux files (Chromebook), and double-click index.html. It opens in your browser.</p></li>
+<li><p>Vibe code: improve the page by asking for changes, one at a time. After each change, refresh the browser to see it. For example:</p>
+<blockquote>Change the color scheme to dark green and cream.</blockquote>
+<blockquote>Add a short section about the author.</blockquote>
+<blockquote>The quotation is too small. Make it stand out.</blockquote>
+<p>Check the quotation and any facts against the book itself. Claude can get quotations wrong, and you are responsible for what you publish.</p></li>
+<li><p>Save the project to GitHub. When you like the page, type:</p>
+<blockquote>Commit this to a new git repository. Then create a public GitHub repository called my-first-site and push it.</blockquote>
+<p>Approve each command. Claude should finish by giving you a link to your repository on github.com.</p></li>
+<li><p>Publish the website. Type:</p>
+<blockquote>Turn on GitHub Pages for this repository from the main branch, and tell me the website address.</blockquote>
+<p>Your address will look like <code>https://your-username.github.io/my-first-site/</code>. The first time, it can take a minute or two to appear; if you see a 404 page, wait and refresh.</p></li>
+<li><p>Make one more change and publish it. Ask for any change you like, then type:</p>
+<blockquote>Commit and push this change.</blockquote>
+<p>Wait a minute, refresh your website, and you should see the update. This is the whole cycle: change, commit, push, publish.</p></li>
+<li><p>Type <code>/exit</code> to leave Claude when you are done.</p></li>
+</ol>
+<p>You do not need to type any of the commands below; Claude proposes them. Knowing what they mean helps you decide whether to approve them:</p>
+<div class="table-wrap"><table>
+<caption>Commands Claude will propose, and what each one does</caption>
+<tr><th scope="col">You will see</th><th scope="col">What it does</th></tr>
+<tr><td><code>git init</code></td><td>Starts tracking changes in this folder</td></tr>
+<tr><td><code>git add</code> and <code>git commit -m "..."</code></td><td>Saves a snapshot of your files, with a short note</td></tr>
+<tr><td><code>gh repo create my-first-site --public --source=. --push</code></td><td>Creates the repository on GitHub and uploads your files</td></tr>
+<tr><td><code>gh api repos/.../pages ...</code></td><td>Turns on GitHub Pages for the repository</td></tr>
+<tr><td><code>git push</code></td><td>Uploads your latest snapshot to GitHub</td></tr>
+</table></div>
+<p>If something goes wrong:</p>
+<ul>
+<li><strong>"Please tell me who you are"</strong> when committing: you skipped step 2 of Connect to GitHub. Run the two <code>git config</code> commands there, then ask Claude to try again.</li>
+<li><strong>A 404 page at your website address:</strong> GitHub Pages is still building. Wait two minutes and refresh.</li>
+<li><strong>Claude says it cannot reach GitHub:</strong> check <code>gh auth status</code> in a new terminal window, then try again.</li>
+</ul>
+<p>When you are done, check that you have:</p>
+<ul class="checklist">
+<li><code>claude --version</code> working</li>
+<li>Signed in to Claude Code</li>
+<li>Seen Claude refuse to list files outside your course folder</li>
+<li><code>gh auth status</code> showing you logged in</li>
+<li>A my-first-site repository on your GitHub account</li>
+<li>Your website live at <code>https://your-username.github.io/my-first-site/</code></li>
+</ul>
+
+<h2>Troubleshooting</h2>
+<div class="table-wrap"><table>
+<caption>Common problems, their likely causes, and fixes</caption>
+<tr><th scope="col">Symptom</th><th scope="col">Likely cause</th><th scope="col">Fix</th></tr>
+<tr><td><code>claude: command not found</code> right after install</td><td>Terminal opened before install finished</td><td>Close and reopen the terminal. On a Mac, if it persists, follow "If Terminal can't find claude" in the Mac install section</td></tr>
+<tr><td><code>'irm' is not recognized</code></td><td>Windows CMD, not PowerShell</td><td>Use the CMD command, or open PowerShell</td></tr>
+<tr><td><code>The token '&amp;&amp;' is not a valid statement separator</code></td><td>PowerShell, not CMD</td><td>Use the PowerShell command</td></tr>
+<tr><td>Sign-in says no Claude Code access</td><td>Free Claude plan</td><td>Upgrade to Pro, or use the course's provided account</td></tr>
+<tr><td><code>gh: command not found</code></td><td>GitHub CLI not installed, or terminal not reopened</td><td>Repeat the Git and GitHub CLI step, then reopen the terminal</td></tr>
+<tr><td><code>git push</code> asks for a password</td><td>Git not linked to <code>gh</code></td><td>Run <code>gh auth setup-git</code>, then try again</td></tr>
+<tr><td><code>/sandbox</code> says dependencies are missing</td><td>Linux or WSL2 without the sandbox helpers</td><td>Run <code>sudo apt-get install -y bubblewrap socat</code>, then restart Claude Code</td></tr>
+<tr><td>"Sandboxing requires WSL2"</td><td>Windows using the older WSL1</td><td>Upgrade the distribution to WSL2, or use the Windows steps without the sandbox</td></tr>
+<tr><td>Claude can't read a file the student needs</td><td>The file is outside the course folder</td><td>Move or copy it into the course folder; don't loosen the settings</td></tr>
+<tr><td>Anything else</td><td>Varies</td><td>Run <code>claude doctor</code> and share its output with the instructor</td></tr>
+</table></div>
+<p>Avoid <code>sudo</code> with any Claude Code install command, and never paste API keys or passwords into a chat with Claude.</p>
+
+<h2>Sources</h2>
+<ul>
+<li><a href="https://code.claude.com/docs/en/setup">Claude Code setup guide</a> (Anthropic; install commands, requirements, and plan types checked 2026-11-06)</li>
+<li><a href="https://code.claude.com/docs/en/sandboxing">Claude Code sandboxing</a>, <a href="https://code.claude.com/docs/en/permissions">permissions</a>, and <a href="https://code.claude.com/docs/en/settings">settings</a> (Anthropic; sandbox support by system, folder-lock settings, and settings file locations checked 2026-11-06)</li>
+<li><a href="https://cli.github.com/manual/">GitHub CLI manual</a> (GitHub; <code>gh</code> install and <code>gh auth login</code>, from general knowledge, not re-checked today)</li>
+<li><a href="https://git-scm.com/downloads">Git downloads</a></li>
+<li><a href="https://brew.sh">Homebrew</a> and <a href="https://docs.brew.sh/Installation">Homebrew installation docs</a> (install command, supported macOS versions, and install locations checked 2026-11-09)</li>
+</ul>
+
+</main>
+</body>
+</html>
