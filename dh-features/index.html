@@ -61,16 +61,75 @@ li{margin:.3rem 0}
 <h2>1. Required: the AI Use Log</h2>
 <p>If you use Claude Code on your project, you submit its conversations with your project. The AI Use Log plugin saves them for you automatically, so you never have to remember.</p>
 
-<h3>Install it (once, about two minutes)</h3>
+<h3>Before you start</h3>
+<ul class="checklist">
+<li>Claude Code is installed and you have signed in at least once (see the <a href="https://hilaryhavens.github.io/claude-dh-guides/setup-claude-code/">Claude Code setup guide</a>).</li>
+<li>You have a folder for your project, for example <code>dh-project</code> in your Documents folder. It can be empty.</li>
+<li>You have about five minutes. You install the plugin <strong>once</strong>; after that it works in every project.</li>
+</ul>
+
+<h3>Install it (once, about five minutes)</h3>
+<p>The screenshots below come from a real install on Windows. On a Mac the text is the same; only the window around it looks different. These steps use the terminal. If you usually use Claude Code in the Claude desktop app or VS Code, install from the terminal anyway: the plugin is saved to your Claude Code settings, which those apps share.</p>
+
+<h4>Step 1: Start Claude Code in your project folder</h4>
 <ol>
-<li>Open Claude Code in any folder.</li>
-<li>Type this and press Enter:
-<pre><code>/plugin marketplace add hilaryhavens/ai-use-log</code></pre></li>
-<li>Type this and press Enter. If it asks where to install, choose the option for your user account (all your projects).
-<pre><code>/plugin install ai-use-log@ai-use-log</code></pre></li>
-<li>Quit Claude Code and start it again <strong>in your project folder</strong>.</li>
-<li>Ask Claude anything. When it replies, an <code>ai-log</code> folder appears in your project with a file called <code>AI-Use-Log.html</code> inside. If it does, you're done.</li>
+<li>Open a terminal <strong>in your project folder</strong>:
+<ul>
+<li><strong>Windows 11:</strong> open the folder in File Explorer, right-click an empty spot in it, and choose <strong>Open in Terminal</strong>.</li>
+<li><strong>Mac:</strong> in Finder, right-click (or Control-click) the folder and choose <strong>New Terminal at Folder</strong>. If you don't see it, open Terminal, type <code>cd </code> (with a space after it), drag the folder into the Terminal window, and press Return.</li>
+</ul></li>
+<li>Type <code>claude</code> and press Enter.</li>
+<li>The first time you use Claude Code in a folder, it asks <strong>Trust this folder?</strong> The highlighted answer is <strong>No, exit</strong>, so don't just press Enter. Press the <strong>Down arrow</strong> once to move to <strong>Yes, I trust this folder</strong>, then press Enter.
+<figure>
+<img src="images/aul-trust.png" width="907" height="263" alt="Claude Code asking Trust this folder?, with No, exit highlighted and Yes, I trust this folder below it.">
+<figcaption>The pointer (&gt;) starts on No, exit. Press the Down arrow, then Enter.</figcaption>
+</figure></li>
+<li>Claude Code opens, showing its version and your folder at the top, and a box with a <code>&gt;</code> at the bottom. That box is where you type.</li>
 </ol>
+
+<h4>Step 2: Add the AI Use Log's "marketplace"</h4>
+<p>A marketplace is a list of plugins that Claude Code can install from. This step tells Claude Code where to find the AI Use Log.</p>
+<ol>
+<li>Copy this line, paste it into the box at the bottom of Claude Code, and press Enter. (To paste: right-click in Windows Terminal, or press Cmd+V on a Mac.)
+<pre><code>/plugin marketplace add hilaryhavens/ai-use-log</code></pre></li>
+<li>Wait a few seconds. Claude Code replies <strong>Added marketplace: ai-use-log</strong>. It may also run <code>/reload-plugins</code> on its own; that's normal.</li>
+</ol>
+
+<h4>Step 3: Install the plugin</h4>
+<ol>
+<li>Copy this line, paste it into the box, and press Enter:
+<pre><code>/plugin install ai-use-log@ai-use-log</code></pre></li>
+<li>A plugin page opens with the AI Use Log's description and a warning that plugins can run code on your computer. (The AI Use Log only copies Claude's conversation records into your project's <code>ai-log</code> folder.)</li>
+<li>At the bottom, <strong>Install for you (user scope)</strong> is already highlighted. Press Enter to choose it. "User scope" means the plugin works in every project you open, so you never install it again. Don't choose <strong>project scope</strong>: that would add the plugin to the project's shared settings instead of your own.
+<figure>
+<img src="images/aul-scope.png" width="907" height="532" alt="The ai-use-log plugin page: a warning that plugins can run code, then Install for you (user scope) highlighted.">
+<figcaption>Press Enter to accept Install for you (user scope).</figcaption>
+</figure></li>
+<li>Claude Code replies <strong>✓ Installed ai-use-log. Plugin is now active.</strong>
+<figure>
+<img src="images/aul-installed.png" width="907" height="201" alt="Claude Code replies Added marketplace: ai-use-log, then Installed ai-use-log. Plugin is now active.">
+<figcaption>What you should see after Steps 2 and 3. The numbers on the Reloaded line depend on what else you have installed.</figcaption>
+</figure></li>
+</ol>
+
+<h4>Step 4: Check that it works</h4>
+<ol>
+<li>Ask Claude a short question in the same window, for example <code>In one sentence, what is a commonplace book?</code>, and wait for the reply.
+<figure>
+<img src="images/aul-firstreply.png" width="907" height="160" alt="The question In one sentence, what is a commonplace book? and Claude's one-sentence reply.">
+<figcaption>Any question works. The plugin saves the log as soon as Claude finishes replying.</figcaption>
+</figure></li>
+<li>Open your project folder in File Explorer or Finder. A new folder called <code>ai-log</code> is there. Inside it are <code>AI-Use-Log.html</code> and a <code>.jsonl</code> file named with today's date.</li>
+<li>Double-click <code>AI-Use-Log.html</code>. It opens in your web browser and shows the conversation you just had. If it does, you're done: the plugin now saves every Claude Code conversation you have, in whichever project folder you started Claude Code in.
+<figure>
+<img src="images/aul-logpage.png" width="1000" height="738" alt="AI-Use-Log.html in a browser: session details and counts, then the student's question and Claude's reply.">
+<figcaption>Your first log. The install commands appear at the top because you typed them in this session.</figcaption>
+</figure></li>
+</ol>
+<p>No <code>ai-log</code> folder? Type <code>/exit</code>, start <code>claude</code> again in your project folder, and ask another question. If it still doesn't appear, see Troubleshooting at the end of this guide.</p>
+
+<h4>Every time you work on your project</h4>
+<p>Always start Claude Code <strong>from your project folder</strong> (Step 1). The log goes into an <code>ai-log</code> folder in whatever folder Claude Code started in, so starting it somewhere else puts your log somewhere else.</p>
 
 <h3>What gets saved</h3>
 <p>After every reply Claude gives, the plugin copies the whole conversation into <code>ai-log</code>: one <code>.jsonl</code> file per session, named with the date. A folder with the same name holds the work of any Superpowers helper agents. The log includes your prompts, Claude's replies, every file Claude read or changed, the commands it ran, the skills it used, and its Playwright browser actions.</p>
@@ -236,7 +295,9 @@ li{margin:.3rem 0}
 
 <h2>Troubleshooting</h2>
 <ul>
-<li><strong>No <code>ai-log</code> folder after Claude replies.</strong> Check that you restarted Claude Code after installing, and that you started it inside your project folder. Type <code>/plugin</code> and confirm ai-use-log is listed and enabled.</li>
+<li><strong>Claude Code closed as soon as it started.</strong> You probably pressed Enter at <strong>Trust this folder?</strong>, which chooses <strong>No, exit</strong>. Type <code>claude</code> again, press the Down arrow, then Enter.</li>
+<li><strong>No <code>ai-log</code> folder after Claude replies.</strong> Type <code>/exit</code>, start Claude Code again <strong>inside your project folder</strong>, and ask another question. Still nothing? Type <code>/plugin</code>, use the Left and Right arrow keys to reach the <strong>Installed</strong> tab, and check that ai-use-log is listed and enabled. If it isn't listed, repeat Steps 2 and 3.</li>
+<li><strong>"Unknown command: /plugin".</strong> Your Claude Code is out of date. Quit it, run <code>claude update</code> in the terminal, and start again.</li>
 <li><strong>The <code>ai-log</code> folder is somewhere unexpected.</strong> It goes in whatever folder you started Claude Code in. Move the files into your project's <code>ai-log</code> folder and start Claude Code from the project folder next time.</li>
 <li><strong><code>/plugin marketplace add</code> fails.</strong> Check your internet connection, and that you typed <code>hilaryhavens/ai-use-log</code> exactly.</li>
 <li><strong>On Windows, nothing is saved at all.</strong> The plugin uses Git Bash, which Claude Code needs anyway. If Git for Windows was removed, reinstall it from <a href="https://git-scm.com/">git-scm.com</a>.</li>

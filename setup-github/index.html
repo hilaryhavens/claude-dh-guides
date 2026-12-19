@@ -54,7 +54,7 @@ li{margin:.3rem 0}
 </tbody>
 </table></div>
 <p>If you can, use Claude Code, Cowork, or Claude Code on the web: Claude does more of the GitHub work for you. If you can't buy a Claude subscription, the UT AI Hub works too, but you will do the copying and uploading yourself. Part 6 shows how to hand a Claude-written request to GitHub's own assistant so GitHub builds it for you.</p>
-<p>The screenshots in the separate guides are for reference. If your screen looks a little different, the site or app has probably been updated: look for the same button names.</p>
+<p>The screenshots show what each step looks like. If your screen looks a little different, the site or app has probably been updated: look for the same button names. The separate guides for each tool have more.</p>
 
 <h2>Part 1: Your GitHub account and repository (everyone)</h2>
 <p>Every tool in this guide saves your work to a GitHub repository, so everyone does these steps first. They take about 10 minutes and need only a browser.</p>
@@ -66,27 +66,33 @@ li{margin:.3rem 0}
 <h3>Make a repository</h3>
 <p>A repository ("repo") is a project folder that GitHub stores and keeps a history of. The examples in this guide use a repository named <code>dh_class</code>, but yours can have any name.</p>
 <ol>
-<li>Sign in at <a href="https://github.com">github.com</a>, click <strong>+</strong> at the top right, and choose <strong>New repository</strong>.</li>
+<li>Sign in at <a href="https://github.com">github.com</a>, click <strong>+</strong> at the top right, and choose <strong>New repository</strong>.
+<figure><img src="images/gh-plus.png" alt="The + menu at the top right of github.com, with New repository second in the list."></figure></li>
 <li>Type a name under <strong>Repository name</strong>.</li>
 <li>Set <strong>Choose visibility</strong> to <strong>Public</strong>. (GitHub Pages websites on free accounts need a public repository.)</li>
-<li>Switch <strong>Add README</strong> to <strong>On</strong>, and click <strong>Create repository</strong>.</li>
+<li>Switch <strong>Add README</strong> to <strong>On</strong>, and click <strong>Create repository</strong>.
+<figure><img src="images/gh-new-repo.png" alt="The new repository form: name dh_class, visibility Public, Add README On, Create repository button."><figcaption>The new repository form, filled in for a repository called dh_class.</figcaption></figure></li>
 </ol>
 <p>Your repository is public, so anyone with the link can see it. Do not put your address, phone number, student ID, or anything else private in it.</p>
 <h3>Upload files on github.com</h3>
 <p>You can always add files without any other app:</p>
 <ol>
-<li>Open your repository and click <strong>Add file &gt; Upload files</strong>.</li>
-<li>Drag in your files and click <strong>Commit changes</strong>.</li>
+<li>Open your repository and click <strong>Add file &gt; Upload files</strong>.
+<figure><img src="images/gh-add-file.png" alt="The Add file menu on a repository page, with Create new file and Upload files."><figcaption>The same menu has Create new file, used in Part 5.</figcaption></figure></li>
+<li>Drag in your files and click <strong>Commit changes</strong>.
+<figure><img src="images/gh-upload.png" alt="The upload page: Drag files here to add them to your repository, and a green Commit changes button."></figure></li>
 <li>To replace a file later, upload the new version with the same name. GitHub keeps the old version in its history.</li>
 </ol>
 <p>To make a single new file by pasting text (useful with the UT AI Hub in Part 5), click <strong>Add file &gt; Create new file</strong>, type the file name (for example, <code>index.html</code>), paste the text into the large box, and click <strong>Commit changes</strong>.</p>
 <h3>Optional: GitHub Desktop (Mac and Windows)</h3>
 <p>GitHub Desktop is a free app that keeps a folder on your computer in step with your GitHub repository. Parts 3 and 4 use it.</p>
 <ol>
-<li>Download it from <a href="https://desktop.github.com">desktop.github.com</a>, install it, and open it.</li>
+<li>Download it from <a href="https://desktop.github.com">desktop.github.com</a>, install it, and open it.
+<figure><img src="images/ghd-download.png" alt="The GitHub Desktop download page with a green Download for Windows button."><figcaption>On a Mac, the same button offers the Mac download.</figcaption></figure></li>
 <li>Click <strong>Sign in to GitHub.com</strong>, log in in the browser window that opens, and click <strong>Authorize</strong>. Back in GitHub Desktop, accept the suggested name and email.</li>
 <li>To get an existing repository onto your computer, choose <strong>File &gt; Clone repository</strong>, pick it, and click <strong>Clone</strong>.</li>
-<li>After files change on your computer: open GitHub Desktop, type a short note in the <strong>Summary</strong> box at the bottom left, click <strong>Commit to main</strong>, then click <strong>Push origin</strong>.</li>
+<li>After files change on your computer: open GitHub Desktop, type a short note in the <strong>Summary</strong> box at the bottom left, click <strong>Commit to main</strong>, then click <strong>Push origin</strong>.
+<figure><img src="images/ghd-main.png" alt="GitHub Desktop with dh_class open: Changes tab, Summary (required) box, and Commit to main button."><figcaption>The Summary box and Commit to main button are at the bottom left.</figcaption></figure></li>
 <li>After files change on GitHub (for example, after you merge a pull request): click <strong>Fetch origin</strong>, then <strong>Pull origin</strong>.</li>
 </ol>
 <h3>Publish a website with GitHub Pages</h3>
@@ -94,7 +100,8 @@ li{margin:.3rem 0}
 <ol>
 <li>On github.com, open your repository and click <strong>Settings</strong>, then <strong>Pages</strong> in the left menu.</li>
 <li>Under <strong>Build and deployment</strong>, set <strong>Source</strong> to <strong>Deploy from a branch</strong>, choose <strong>main</strong> and <strong>/ (root)</strong>, and click <strong>Save</strong>.</li>
-<li>Wait one or two minutes, then refresh the Pages screen. It shows your site's address, <code>https://YOUR-USERNAME.github.io/REPOSITORY-NAME/</code>. If the address shows a 404 page, wait two minutes and refresh again.</li>
+<li>Wait one or two minutes, then refresh the Pages screen. It shows your site's address, <code>https://YOUR-USERNAME.github.io/REPOSITORY-NAME/</code>. If the address shows a 404 page, wait two minutes and refresh again.
+<figure><img src="images/gh-pages.png" alt="GitHub Pages settings: Your site is live, Source Deploy from a branch, branch main and / (root)."><figcaption>When the site is ready, the Pages screen says Your site is live and gives the address.</figcaption></figure></li>
 </ol>
 <p>Every time you change a file on the main branch, GitHub rebuilds the site within a minute or two.</p>
 
@@ -110,22 +117,26 @@ li{margin:.3rem 0}
 <tr><td>Linux / Chromebook / WSL</td><td><code>sudo apt install -y git</code>, then follow <a href="https://github.com/cli/cli/blob/trunk/docs/install_linux.md">GitHub's Linux install steps</a> for <code>gh</code></td></tr>
 </tbody>
 </table></div>
+<figure><img src="images/github-cli.png" alt="The cli.github.com home page, showing the WinGet install command and a Copy button."><figcaption>cli.github.com shows the install command for your system.</figcaption></figure>
 <p>Mac students without Homebrew can download the <code>gh</code> installer from <a href="https://cli.github.com">cli.github.com</a> instead. Close and reopen the terminal, then confirm both work:</p>
 <pre><code>git --version
 gh --version</code></pre>
 <p>Any version number means it worked.</p>
+<figure><img src="images/windows-versions.png" alt="PowerShell showing version numbers from claude --version, git --version, and gh --version."><figcaption>Windows, with Claude Code checked too. Mac and Linux terminals show the same kind of numbers.</figcaption></figure>
 <h3>Connect to GitHub</h3>
 <p>This is the same on every system.</p>
 <ol>
 <li>Sign in to GitHub from the terminal:
 <pre><code>gh auth login</code></pre>
-Choose <strong>GitHub.com</strong>, then <strong>HTTPS</strong>, answer <strong>Yes</strong> to "Authenticate Git with your GitHub credentials," and pick <strong>Login with a web browser</strong>. Copy the one-time code shown, press Enter, and paste the code into the browser page. If no browser opens, go to <a href="https://github.com/login/device">github.com/login/device</a> yourself.</li>
+Choose <strong>GitHub.com</strong>, then <strong>HTTPS</strong>, answer <strong>Yes</strong> to "Authenticate Git with your GitHub credentials," and pick <strong>Login with a web browser</strong>. Copy the one-time code shown, press Enter, and paste the code into the browser page. If no browser opens, go to <a href="https://github.com/login/device">github.com/login/device</a> yourself.
+<figure><img src="images/windows-gh-login.png" alt="PowerShell showing a completed gh auth login, ending with: Logged in as your-username."><figcaption>A completed gh auth login. Use the arrow keys and Enter to pick each answer. Your one-time code will differ.</figcaption></figure></li>
 <li>Tell Git who you are (use the email on your GitHub account):
 <pre><code>git config --global user.name "Your Name"
 git config --global user.email "you@example.com"</code></pre></li>
 <li>Check the connection:
 <pre><code>gh auth status</code></pre>
-It should say "Logged in to github.com account (your username)."</li>
+It should say "Logged in to github.com account (your username)."
+<figure><img src="images/windows-gh-status.png" alt="PowerShell showing gh auth status with a check mark and: Logged in to github.com account your-username."><figcaption>A successful check: the green check mark and your own username are what matter.</figcaption></figure></li>
 </ol>
 <h3>Ask Claude to save and publish</h3>
 <p>Start Claude from your course folder (<code>claude</code>), build something, then ask in plain English:</p>
@@ -181,18 +192,23 @@ It should say "Logged in to github.com account (your username)."</li>
 <ol>
 <li>Go to <a href="https://claude.ai/code">claude.ai/code</a> and sign in with your own Pro account. If you see "Claude Code isn't available on your account," click <strong>Switch organization</strong> or sign in with your own account.</li>
 <li>Click <strong>Connect GitHub</strong> when Claude asks. If it doesn't ask, open the <strong>Repo</strong> menu and click <strong>Install the Claude GitHub App</strong>.</li>
-<li>GitHub asks <strong>Where do you want to install Claude?</strong> Sign in if asked, then click your own username.</li>
-<li>On the <strong>Install &amp; Authorize Claude</strong> page, choose <strong>Only select repositories</strong>, click <strong>Select repositories</strong>, and pick your repository.</li>
-<li>Click <strong>Install &amp; Authorize</strong>. If GitHub asks you to <strong>Confirm access</strong>, type your GitHub password and click <strong>Confirm</strong>. GitHub sends you back to Claude.</li>
+<li>GitHub asks <strong>Where do you want to install Claude?</strong> Sign in if asked, then click your own username.
+<figure><img src="images/gh-where-install.png" alt="GitHub's Install Claude page asking where to install, with your username listed."></figure></li>
+<li>On the <strong>Install &amp; Authorize Claude</strong> page, choose <strong>Only select repositories</strong>, click <strong>Select repositories</strong>, and pick your repository.
+<figure><img src="images/gh-install-authorize.png" alt="GitHub's Install and Authorize page with Only select repositories chosen and one repository selected."></figure></li>
+<li>Click <strong>Install &amp; Authorize</strong>. If GitHub asks you to <strong>Confirm access</strong>, type your GitHub password and click <strong>Confirm</strong>. GitHub sends you back to Claude.
+<figure><img src="images/gh-confirm-access.png" alt="GitHub's Confirm access page asking for your password."></figure></li>
 </ol>
 <p>"Only select repositories" means Claude can see and change only the repositories you pick.</p>
 <h3>Choose a repository and run a task</h3>
 <ol>
-<li>Below the message box, click <strong>Repo</strong> and pick your repository. Leave the branch on <strong>main</strong>, the environment on <strong>Auto</strong>, and the permission mode on <strong>Auto</strong>.</li>
+<li>Below the message box, click <strong>Repo</strong> and pick your repository. Leave the branch on <strong>main</strong>, the environment on <strong>Auto</strong>, and the permission mode on <strong>Auto</strong>.
+<figure><img src="images/repo-picker.png" alt="The Repo menu filtered to one repository, YOUR-USERNAME/dh_class, which is selected."><figcaption>Type part of the repository's name to filter the list.</figcaption></figure></li>
 <li>Type a request, for example: <code>Add a file called hello.md that says "Hello from Claude Code on the web."</code></li>
 <li>Claude works in the cloud and pushes its work to a new branch (a name like <code>claude/bold-bohr-accbkk</code>). Your main branch is not touched.</li>
 <li>The right panel shows <strong>Changes</strong> with counts like +1 −0. Click the counts to see exactly what changed.</li>
-<li>If you're happy, click <strong>Create PR</strong> (or tell Claude "yes, open a pull request").</li>
+<li>If you're happy, click <strong>Create PR</strong> (or tell Claude "yes, open a pull request").
+<figure><img src="images/changes-create-pr.png" alt="A finished session: Claude reports the push worked, and the right panel shows Changes +1 −0 with a Create PR button."></figure></li>
 <li>On GitHub, open the pull request and click <strong>Merge pull request</strong>, then <strong>Confirm merge</strong>. The change is now on main, and GitHub Pages (if it's on) rebuilds your site.</li>
 <li>To get the change onto your computer, open GitHub Desktop and click <strong>Fetch origin</strong>, then <strong>Pull origin</strong>.</li>
 </ol>
@@ -203,6 +219,7 @@ It should say "Logged in to github.com account (your username)."</li>
 <li><strong>Disconnect GitHub:</strong> go to <a href="https://claude.ai/customize/connectors">claude.ai/customize/connectors</a> and disconnect GitHub.</li>
 </ul>
 <p>If Claude says it couldn't push (a "403" error and a <strong>Connect GitHub</strong> button), the app isn't installed on that repository. Your work is safe in the session: add the repository to the app, then tell Claude "I installed the app, please push again."</p>
+<figure><img src="images/push-failed.png" alt="Claude reporting that it couldn't reach the GitHub repository, with a Connect GitHub button and a 403 error."><figcaption>What a failed push looks like.</figcaption></figure>
 
 <h2>Part 5: The UT AI Hub + GitHub</h2>
 <p>The <a href="https://aihub.tennessee.edu/">UT AI Hub</a> gives active UT students, faculty, and staff private access to Claude and other AI models through the university. It is a chat in your browser: it has no GitHub connection, so Claude can't save anything to GitHub for you. Instead, you ask Claude to give you finished files and step-by-step upload instructions, and you copy them into GitHub yourself. It takes more work than Parts 2 to 4, but the result is the same: a repository and, if you like, a website.</p>

@@ -100,7 +100,12 @@ eval "$(/opt/homebrew/bin/brew shellenv)"</code></pre>
 <pre><code>claude --version</code></pre>
 <p>It should print a version number such as <code>2.1.211 (Claude Code)</code>. Then start Claude Code:</p>
 <pre><code>claude</code></pre>
-<p>A browser window opens. Students sign in with their Claude account and approve access, then return to the terminal. Type <code>/exit</code> (or press Ctrl+C twice) to quit.</p>
+<p>A browser window opens. Students sign in with their Claude account and approve access, then return to the terminal.</p>
+<p>The first time Claude Code starts in a folder, it asks <strong>Trust this folder?</strong> The highlighted answer is <strong>No, exit</strong>, so pressing Enter straight away closes Claude Code. Press the <strong>Down arrow</strong> to reach <strong>Yes, I trust this folder</strong>, then press Enter.</p>
+<figure><img src="images/cc-trust.png" alt="Claude Code asking Trust this folder?, with No, exit highlighted and Yes, I trust this folder below it."><figcaption>The pointer (&gt;) starts on No, exit. Press the Down arrow, then Enter.</figcaption></figure>
+<p>Claude Code then opens. The top shows its version, the model and plan, and the folder it is working in; the box with a <code>&gt;</code> at the bottom is where you type.</p>
+<figure><img src="images/cc-start.png" alt="The top of Claude Code's start screen: Claude Code version, Opus with medium effort, Claude Pro, and the folder P:\my-first-site."><figcaption>Check the folder name: Claude Code works only inside the folder you started it in.</figcaption></figure>
+<p>Type <code>/exit</code> (or press Ctrl+C twice) to quit.</p>
 <p>If anything looks wrong, <code>claude doctor</code> prints a health check with suggested fixes.</p>
 
 <h2>Sandbox your work with Claude</h2>
@@ -224,7 +229,8 @@ cd my-first-site
 claude</code></pre></li>
 <li><p>Ask Claude to build the page. Type this request, filling in your own book, and press Enter:</p>
 <blockquote>Build a one-page website about a book I love: [title] by [author]. Put everything in a single file called index.html, with the styling included. Give it a title, a short summary, three reasons I recommend the book, and a favorite quotation. Make it look good on a phone.</blockquote>
-<p>Claude will show you the file it wants to create and ask permission. Approve it.</p></li>
+<p>Claude will show you the file it wants to create and ask permission. Approve it: with <strong>1. Yes</strong> highlighted, press Enter.</p>
+<figure><img src="images/cc-permission.png" alt="The end of the index.html Claude wrote, then: Do you want to create index.html? 1. Yes, 2. Yes, and switch to accept edits, 3. No."><figcaption>Claude asks before creating each file. Option 2 stops it asking about file edits for the rest of the session.</figcaption></figure></li>
 <li><p>Look at your page. Open the my-first-site folder in File Explorer (Windows), Finder (Mac), or the Files app under Linux files (Chromebook), and double-click index.html. It opens in your browser.</p></li>
 <li><p>Vibe code: improve the page by asking for changes, one at a time. After each change, refresh the browser to see it. For example:</p>
 <blockquote>Change the color scheme to dark green and cream.</blockquote>
