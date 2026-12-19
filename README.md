@@ -25,6 +25,8 @@ python -m unittest tests/test_site.py
 python tests/a11y.py path/to/axe-core/axe.min.js   # optional; needs Playwright and Microsoft Edge
 ```
 
+To save offline copies, `python tests/make_pdfs.py OUTPUT_FOLDER` prints every page of the live site to a tagged, bookmarked PDF (needs Playwright, pypdf and Microsoft Edge).
+
 `build_all.py` also writes a Canvas paste version of each guide (`<folder>/canvas-paste.html`, not committed).
 
 These guides replace six earlier sites (claude-code-setup-guide, cowork-setup-guide, claude-code-web-setup-guide, claude-github-setup-guide, plugins-skills-guide, claude-dh-features-guide), which now redirect here.
